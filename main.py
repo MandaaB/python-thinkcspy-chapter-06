@@ -19,9 +19,26 @@ def draw_carbon(t):
     # Below we are simply calling draw_letter to draw the letters C and H
     # You will need to modify this function to draw the CH₂ group correctly.
     draw_letter(t, 'C')
-    draw_letter(t, 'H')
-    draw_letter(t, 'H')
+    t.left(90)
+    t.penup()
+    t.forward(font_height/2 + 5)
+    t.pendown()
+    t.forward(20)
+    t.penup()
+    t.forward(5)
     
+    draw_letter(t, 'H')
+    t.left(180)
+    t.forward(35 + font_height)
+    t.pendown()
+    t.forward(20)
+    t.penup()
+    t.forward(5)
+    
+    draw_letter(t, 'H')
+    t.left(180)
+    t.forward(30 + font_height/2)
+   
 
 # Exercise 2
 def draw_carbons(t, num_carbons):

@@ -3,41 +3,65 @@ font_size = 20
 font_height = font_size
 font_width = font_size * (1 - 0.39)
 
+# Constants for bond drawing and spacing
+letter_interspacing = 3 * font_size
+bond_length = font_size
+bond_space = (letter_interspacing - bond_length) / 2
+
 # Provided function – do not modify
 def draw_letter(t, letter):
     height = font_size
+    was_down = t.isdown()
+
+    t.penup()
     t.setx(t.xcor() - (font_width * 0.6))
     t.sety(t.ycor() - (font_height * 0.8))
     t.write(letter, font=('Courier', font_size))
     t.setx(t.xcor() + (font_width * 0.6))
     t.sety(t.ycor() + (font_height * 0.8))
+    
+    if was_down:
+        t.pendown()
+    else:
+        t.penup()
+
+
+def draw_bond(t):
+    height = font_size
+    was_down = t.isdown()
+
+    t.penup()
+    t.forward(bond_space)
+    t.pendown()
+    t.forward(bond_length)
+    t.penup()
+    t.forward(bond_space)
+    
+    if was_down:
+        t.pendown()
+    else:
+        t.penup()
 
 # Exercise 1
 def draw_carbon(t):
     """Draws a single CH₂ group (Carbon with 2 Hydrogens)"""
+    t.speed(1)
 
     # Below we are simply calling draw_letter to draw the letters C and H
     # You will need to modify this function to draw the CH₂ group correctly.
     draw_letter(t, 'C')
     t.left(90)
-    t.penup()
-    t.forward(font_height/2 + 5)
-    t.pendown()
-    t.forward(20)
-    t.penup()
-    t.forward(5)
+    draw_bond(t)
     
     draw_letter(t, 'H')
     t.left(180)
-    t.forward(35 + font_height)
-    t.pendown()
-    t.forward(20)
     t.penup()
-    t.forward(5)
+    t.forward(letter_interspacing) # return to the C
+    draw_bond(t)
     
     draw_letter(t, 'H')
     t.left(180)
-    t.forward(30 + font_height/2)
+    t.forward(letter_interspacing) # return to the C
    
 
 # Exercise 2

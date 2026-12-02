@@ -79,11 +79,6 @@ def draw_carbons(t, num_carbons):
 # Exercise 3
 def draw_carbon_chain(t, num_carbons):
     """Draws full CH₃–(CH₂)_n–CH₃ style carbon chain"""    
-    
-    t.penup()
-    t.left(180)
-    t.forward((letter_interspacing * num_carbons + (num_carbons + 1) * bond_length)/2) #calculate 1/2 length of CH2 chain + side bonds, move that much 
-    t.left(180)
 
     draw_carbon(t)                                          #starting carbon
     t.left(180)
